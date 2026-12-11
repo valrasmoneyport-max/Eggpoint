@@ -1,52 +1,1323 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eggpoint | Grosir Telur</title>
-<style>
-:root{--g:#245b42;--g2:#367653;--bg:#f6f8f2;--ink:#202820;--muted:#737d72;--line:#e5eae1;--gold:#d5a84f;--shadow:0 10px 30px #1d30200d}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}button,input,select{font:inherit}button,a{cursor:pointer}a{text-decoration:none;color:inherit}
-header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{max-width:1160px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;font-size:22px;color:var(--g);letter-spacing:-1px}.brand b{color:var(--gold)}nav{display:flex;gap:22px;font-size:13px;font-weight:700;color:#596358}.switch{display:flex;background:#eff2eb;padding:4px;border-radius:11px}.switch button{border:0;background:none;padding:8px 11px;border-radius:8px;font-size:11px;font-weight:800;color:var(--muted)}.switch .active{background:var(--g);color:white}
-.btn{display:inline-flex;border:0;border-radius:10px;padding:11px 15px;background:var(--g);color:white;font-size:12px;font-weight:800;align-items:center;justify-content:center;gap:7px}.btn:hover{background:var(--g2)}.btn.alt{background:white;color:var(--g);border:1px solid var(--line)}.btn.sm{padding:7px 10px;font-size:11px}
-.hero{max-width:1160px;margin:auto;padding:72px 22px 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.eyebrow{display:inline-block;background:#e8f0e4;color:var(--g);padding:7px 12px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.06;letter-spacing:-2px;margin:18px 0}.hero h1 span{color:var(--g2)}.hero p{max-width:560px;color:var(--muted);font-size:15px;margin-bottom:23px}.actions{display:flex;gap:10px;flex-wrap:wrap}.art{height:350px;border-radius:28px;background:linear-gradient(145deg,#e8efdf,#c9dabc);display:grid;place-items:center;position:relative;overflow:hidden}.egg{height:245px;width:195px;border-radius:50% 50% 47% 47%/60% 60% 40% 40%;background:linear-gradient(135deg,#fffdf3,#e7ddc4);box-shadow:inset -15px -12px 24px #a99a7855,0 25px 35px #35553b30;display:grid;place-items:center;font-size:75px;transform:rotate(8deg)}.float{position:absolute;background:white;padding:12px 15px;border-radius:13px;box-shadow:var(--shadow);font-size:11px;font-weight:800}.float strong{display:block;color:var(--g);font-size:16px}.f1{top:27px;left:20px}.f2{bottom:25px;right:20px}
-.section{max-width:1160px;margin:auto;padding:48px 22px}.section h2{font-size:28px;letter-spacing:-.8px}.sub{color:var(--muted);font-size:13px;margin:5px 0 22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.product,.benefit,.card,.kpi{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.product{padding:21px;display:flex;flex-direction:column;min-height:245px}.picon{width:48px;height:48px;background:#edf3e9;border-radius:14px;display:grid;place-items:center;font-size:25px;margin-bottom:14px}.product h3{font-size:16px;margin-bottom:5px}.product p{font-size:12px;color:var(--muted);flex:1}.pill{display:inline-block;margin-top:10px;border-radius:20px;padding:4px 8px;background:#e9f5eb;color:#267348;font-size:10px;font-weight:800}.pill.low{background:#fff2df;color:#9b641c}.pfoot{border-top:1px solid var(--line);padding-top:13px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}.price{font-weight:900;color:var(--g);font-size:15px}.price small{display:block;color:var(--muted);font-size:10px}.benefits{background:#edf2e9;border-block:1px solid #e1e9dc}.benefitwrap{max-width:1160px;margin:auto;padding:38px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.benefit{padding:18px}.benefit h3{font-size:13px;margin:7px 0 4px}.benefit p{font-size:11px;color:var(--muted)}
-footer{background:#1e3025;color:white;text-align:center;padding:30px 15px;font-size:12px}footer strong{font-size:20px;color:#e1ebd8}
-.hidden{display:none!important}.dash{max-width:1160px;margin:auto;padding:32px 22px 65px}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.dashhead h1{font-size:26px}.dashhead p{font-size:12px;color:var(--muted)}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.kpi{padding:17px}.kpi label{font-size:10px;color:var(--muted);font-weight:900;text-transform:uppercase}.kpi strong{display:block;font-size:23px;margin:8px 0 2px}.kpi small{font-size:10px;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:17px;padding-bottom:10px;border-bottom:1px solid var(--line)}.tab{white-space:nowrap;border:1px solid var(--line);border-radius:9px;background:white;padding:9px 12px;font-size:11px;font-weight:800}.tab.active{background:var(--g);color:white;border-color:var(--g)}.panel{display:none}.panel.active{display:block}.card{padding:19px;margin-bottom:15px}.card h2{font-size:16px;margin-bottom:3px}.hint{font-size:11px;color:var(--muted);margin-bottom:14px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px;font-size:11px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{background:#f7f8f4;color:var(--muted);font-size:9px;text-transform:uppercase}td small{color:var(--muted)}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:900;background:#e9f5eb;color:#267348}.warn{background:#fff2df;color:#9b641c}.red{background:#ffeded;color:#ad4942}.blue{background:#eaf1ff;color:#355da5}.qbtn{border:1px solid var(--line);background:#f7f8f4;border-radius:6px;padding:5px 7px;font-size:10px;font-weight:800}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:10px;font-weight:800;color:var(--muted)}.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12px;width:100%}.toast{position:fixed;bottom:18px;right:18px;background:#203b2b;color:white;padding:12px 16px;border-radius:10px;font-size:12px;opacity:0;transition:.2s}.toast.show{opacity:1}
-@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.art{height:280px}.grid{grid-template-columns:repeat(2,1fr)}.benefitwrap{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.nav{padding:11px 13px}.brand{font-size:18px}.switch button{padding:7px;font-size:9px}.hero{padding:38px 16px}.hero h1{letter-spacing:-1.4px}.section{padding:36px 16px}.grid{grid-template-columns:1fr}.benefitwrap{padding:25px 16px;grid-template-columns:1fr 1fr}.dash{padding:24px 13px}.dashhead{align-items:flex-start;flex-direction:column}.kpi{padding:12px}.kpi strong{font-size:18px}.formgrid{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="nav"><a class="brand" href="#" onclick="switchView('store');return false">🥚 EGGPOINT<b>.</b></a><nav id="navlinks"><a href="#home">Beranda</a><a href="#products">Produk</a><a href="#benefits">Keunggulan</a><a href="#contact">Kontak</a></nav><div class="switch"><button id="btnStore" class="active" onclick="switchView('store')">Halaman Toko</button><button id="btnDash" onclick="switchView('dashboard')">Dashboard Admin</button></div></div></header>
-<main id="storeView">
-<section class="hero" id="home"><div><span class="eyebrow">● Supplier & Grosir Telur Segar</span><h1>Pasokan telur segar untuk <span>bisnis yang terus tumbuh.</span></h1><p>Mitra pasokan telur harian untuk toko sembako, bakery, katering, dan agen grosir. Pantau stok, atur pesanan, dan kelola distribusi dalam satu tempat.</p><div class="actions"><a class="btn" href="#products">Jelajahi Produk →</a><a class="btn alt" href="https://wa.me/6281234567890" target="_blank" rel="noopener">Hubungi Kami</a></div></div><div class="art"><div class="float f1">Pasokan harian<strong>Fresh every day</strong></div><div class="egg">🥚</div><div class="float f2">Mitra usaha<strong>Grosir & distribusi</strong></div></div></section>
-<section class="section" id="products"><span class="eyebrow">Katalog Eggpoint</span><h2 style="margin-top:10px">Produk pilihan kami</h2><p class="sub">Harga dan stok mengikuti data dashboard admin.</p><div class="grid" id="productsGrid"></div></section>
-<section class="benefits" id="benefits"><div class="benefitwrap"><div class="benefit">🥚<h3>Sortir & kualitas</h3><p>Produk diperiksa sebelum dikirim.</p></div><div class="benefit">📊<h3>Harga transparan</h3><p>Informasi harga per kilogram jelas.</p></div><div class="benefit">🚚<h3>Pengiriman terencana</h3><p>Pencatatan rute untuk distribusi.</p></div><div class="benefit">🤝<h3>Mitra jangka panjang</h3><p>Mendukung kebutuhan rutin usaha.</p></div></div></section></main>
-<section id="dashboard" class="dash hidden"><div class="dashhead"><div><span class="eyebrow">Pusat kendali usaha</span><h1 style="margin-top:8px">Dashboard Operasional</h1><p>Ringkasan stok, pesanan, pelanggan, dan telur susut Eggpoint.</p></div><div class="actions"><button class="btn alt sm" onclick="exportData()">↓ Ekspor data</button><button class="btn sm" onclick="openTab('orders')">＋ Pesanan baru</button></div></div>
-<div class="kpis"><div class="kpi"><label>Total stok aktif</label><strong id="kStock">0 kg</strong><small id="kStockSub"></small></div><div class="kpi"><label>Pesanan aktif</label><strong id="kOrders">0</strong><small id="kRevenue"></small></div><div class="kpi"><label>Stok menipis</label><strong id="kLow">0</strong><small id="kLowSub"></small></div><div class="kpi"><label>Piutang belum lunas</label><strong id="kDebt">Rp 0</strong><small id="kDebtSub"></small></div></div>
-<div class="tabs"><button class="tab active" data-tab="stock" onclick="openTab('stock')">📦 Stok & Harga</button><button class="tab" data-tab="orders" onclick="openTab('orders')">🧾 Pesanan</button><button class="tab" data-tab="customers" onclick="openTab('customers')">👥 Pelanggan</button><button class="tab" data-tab="breakage" onclick="openTab('breakage')">⚠️ Susut / Pecah</button></div>
-<div class="panel active" id="stock"><div class="card"><h2>Manajemen stok gudang</h2><p class="hint">Penyesuaian stok menggunakan satuan kilogram.</p><div class="tablewrap"><table><thead><tr><th>Produk</th><th>Kategori</th><th>Harga/kg</th><th>Stok</th><th>Status</th><th>Penyesuaian</th><th>Harga</th></tr></thead><tbody id="stockRows"></tbody></table></div></div></div>
-<div class="panel" id="orders"><div class="card"><h2>Input pesanan baru</h2><p class="hint">Stok otomatis dikurangi setelah pesanan disimpan.</p><form id="orderForm" onsubmit="addOrder(event)"><div class="formgrid"><div class="field"><label>Nama pelanggan / usaha</label><input id="customer" required placeholder="Toko Sembako Berkah"></div><div class="field"><label>Jenis telur</label><select id="orderProduct"></select></div><div class="field"><label>Jumlah (kg)</label><input id="qty" type="number" min=".5" step=".5" value="30" required></div><div class="field"><label>Area / rute kirim</label><input id="area" required placeholder="Pasar Induk"></div><div class="field"><label>Pembayaran</label><select id="payment"><option>Lunas</option><option>Tempo</option></select></div></div><button class="btn">Simpan pesanan & potong stok</button></form></div><div class="card"><h2>Daftar pesanan</h2><p class="hint">Perbarui status pengiriman dan pembayaran.</p><select id="orderFilter" onchange="renderOrders()" style="padding:8px;border:1px solid var(--line);border-radius:8px;margin-bottom:12px"><option value="ALL">Semua status</option><option>Menunggu</option><option>Dikirim</option><option>Selesai</option></select><div class="tablewrap"><table><thead><tr><th>ID</th><th>Pelanggan / rute</th><th>Pesanan</th><th>Total</th><th>Bayar</th><th>Kirim</th><th>Aksi</th></tr></thead><tbody id="orderRows"></tbody></table></div></div></div>
-<div class="panel" id="customers"><div class="card"><h2>Daftar pelanggan grosir</h2><p class="hint">Pelanggan baru dari input pesanan akan ditambahkan otomatis.</p><div class="tablewrap"><table><thead><tr><th>Nama usaha</th><th>Segmen</th><th>Area</th><th>Rata-rata order</th><th>Kontak</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></div>
-<div class="panel" id="breakage"><div class="card"><h2>Catat telur pecah / susut</h2><p class="hint">Catatan susut akan mengurangi stok gudang.</p><form id="breakForm" onsubmit="addBreakage(event)"><div class="formgrid"><div class="field"><label>Jenis telur</label><select id="breakProduct"></select></div><div class="field"><label>Jumlah susut (kg)</label><input id="breakQty" type="number" min=".5" step=".5" value="1" required></div><div class="field"><label>Penyebab / keterangan</label><input id="reason" required placeholder="Retak saat bongkar muat"></div></div><button class="btn">Simpan catatan susut</button></form></div><div class="card"><h2>Riwayat susut / pecah</h2><div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Produk</th><th>Jumlah</th><th>Keterangan</th></tr></thead><tbody id="breakRows"></tbody></table></div></div></div></section>
-<footer id="contact"><strong>🥚 EGGPOINT.</strong><p>Wholesale Egg Supplier & Distribution · © 2026 Eggpoint</p></footer><div class="toast" id="toast"></div>
-<script>
-const KEY='eggpoint_dashboard_v2';
-const initial={products:[{id:'negeri',icon:'🥚',name:'Telur Ayam Negeri',category:'Harian / Umum',desc:'Untuk rumah tangga, warung makan, dan toko kelontong.',price:27500,stock:420,minStock:150},{id:'kampung',icon:'🌿',name:'Telur Ayam Kampung',category:'Premium',desc:'Pilihan premium untuk rumah tangga dan usaha kuliner.',price:46000,stock:85,minStock:100},{id:'grosir',icon:'📦',name:'Telur Grosir (Partai Peti)',category:'Agen / Bakery',desc:'Pasokan skala besar untuk pedagang, bakery, dan katering.',price:26200,stock:650,minStock:200}],orders:[{id:'ORD-101',customer:'Bakery Sari Roti Nusantara',productId:'grosir',productName:'Telur Grosir (Partai Peti)',qty:90,total:2358000,area:'Kawasan Industri Barat',payment:'Tempo',status:'Dikirim'},{id:'ORD-102',customer:'Warung Makan Bu Tini',productId:'negeri',productName:'Telur Ayam Negeri',qty:30,total:825000,area:'Pasar Pagi Kota',payment:'Lunas',status:'Selesai'},{id:'ORD-103',customer:'Agen Sembako Jaya',productId:'kampung',productName:'Telur Ayam Kampung',qty:25,total:1150000,area:'Kecamatan Selatan',payment:'Tempo',status:'Menunggu'}],customers:[{name:'Bakery Sari Roti Nusantara',segment:'Bakery & Pastry',area:'Kawasan Industri Barat',avg:'90 kg / minggu',phone:'0812-1111-2233'},{name:'Agen Sembako Jaya',segment:'Reseller / Agen',area:'Kecamatan Selatan',avg:'150 kg / minggu',phone:'0813-4455-6677'},{name:'Warung Makan Bu Tini',segment:'Kuliner / Katering',area:'Pasar Pagi Kota',avg:'30 kg / 3 hari',phone:'0857-8899-0011'}],breakages:[{date:'09 Des 2026',product:'Telur Ayam Negeri',qty:2.5,reason:'Retak saat pemindahan krat di gudang'}],next:104};
-const copy=x=>JSON.parse(JSON.stringify(x));let data=(()=>{try{return {...copy(initial),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return copy(initial)}})();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){notify('Penyimpanan browser tidak tersedia.')}}
-function money(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function notify(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>t.classList.remove('show'),2300)}
-function switchView(v){let d=v==='dashboard';document.getElementById('storeView').classList.toggle('hidden',d);document.getElementById('dashboard').classList.toggle('hidden',!d);document.getElementById('navlinks').classList.toggle('hidden',d);btnStore.classList.toggle('active',!d);btnDash.classList.toggle('active',d);if(d)renderAll();scrollTo({top:0,behavior:'smooth'})}
-function openTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.getElementById(id).classList.add('active')}
-function renderStore(){productsGrid.innerHTML=data.products.map(p=>`<article class="product"><div class="picon">${p.icon}</div><h3>${safe(p.name)}</h3><p>${safe(p.desc)}</p><span class="pill ${p.stock<p.minStock?'low':''}">${p.stock<p.minStock?'Stok terbatas':'Stok tersedia'} · ${p.stock} kg</span><div class="pfoot"><div class="price">${money(p.price)}<small>per kilogram</small></div><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/6281234567890?text=${encodeURIComponent('Halo Eggpoint, saya ingin pesan '+p.name)}">Pesan ↗</a></div></article>`).join('')}
-function renderKpi(){let total=data.products.reduce((s,p)=>s+p.stock,0),active=data.orders.filter(o=>o.status!=='Selesai'),low=data.products.filter(p=>p.stock<p.minStock),debt=data.orders.filter(o=>o.payment==='Tempo');kStock.textContent=total.toLocaleString('id-ID')+' kg';kStockSub.textContent=data.products.length+' kategori produk';kOrders.textContent=active.length;kRevenue.textContent='Omzet: '+money(data.orders.reduce((s,o)=>s+o.total,0));kLow.textContent=low.length;kLowSub.textContent=low.length?low.map(p=>p.name).join(', '):'Semua stok aman';kDebt.textContent=money(debt.reduce((s,o)=>s+o.total,0));kDebtSub.textContent=debt.length+' transaksi tempo'}
-function renderStock(){stockRows.innerHTML=data.products.map((p,i)=>`<tr><td><b>${safe(p.name)}</b></td><td>${safe(p.category)}</td><td>${money(p.price)}</td><td><b>${p.stock} kg</b></td><td><span class="status ${p.stock<p.minStock?'warn':''}">${p.stock<p.minStock?'Menipis':'Aman'}</span></td><td><button class="qbtn" onclick="adjust(${i},-15)">−15</button> <button class="qbtn" onclick="adjust(${i},-1)">−1</button> <button class="qbtn" onclick="adjust(${i},1)">+1</button> <button class="qbtn" onclick="adjust(${i},15)">+15</button></td><td><button class="btn alt sm" onclick="priceEdit(${i})">Edit</button></td></tr>`).join('');let opts=data.products.map(p=>`<option value="${p.id}">${safe(p.name)} (${money(p.price)}/kg)</option>`).join('');orderProduct.innerHTML=opts;breakProduct.innerHTML=opts}
-function adjust(i,n){data.products[i].stock=Math.max(0,data.products[i].stock+n);save();renderAll();notify('Stok diperbarui.')}
-function priceEdit(i){let v=prompt('Harga baru per kg:',data.products[i].price);if(v===null)return;if(!Number.isFinite(+v)||+v<=0){notify('Masukkan harga yang valid.');return}data.products[i].price=+v;save();renderAll();notify('Harga diperbarui.')}
-function renderOrders(){let f=orderFilter.value,arr=f==='ALL'?data.orders:data.orders.filter(o=>o.status===f);orderRows.innerHTML=arr.length?arr.map(o=>`<tr><td><b>${o.id}</b></td><td>${safe(o.customer)}<br><small>${safe(o.area)}</small></td><td>${safe(o.productName)}<br><small>${o.qty} kg</small></td><td><b>${money(o.total)}</b></td><td><span class="status ${o.payment==='Lunas'?'':'red'}">${o.payment}</span></td><td><span class="status ${o.status==='Selesai'?'':o.status==='Dikirim'?'blue':'warn'}">${o.status}</span></td><td>${o.status!=='Selesai'?`<button class="btn sm" onclick="advance('${o.id}')">Lanjut</button>`:''} ${o.payment==='Tempo'?`<button class="btn alt sm" onclick="paid('${o.id}')">Lunasi</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7">Belum ada pesanan.</td></tr>'}
-function addOrder(e){e.preventDefault();let p=data.products.find(x=>x.id===orderProduct.value),q=+qty.value,c=customer.value.trim(),a=area.value.trim();if(!p||q<=0||!c||!a)return;if(q>p.stock){notify('Stok tidak cukup. Tersedia '+p.stock+' kg.');return}p.stock-=q;data.orders.unshift({id:'ORD-'+data.next++,customer:c,productId:p.id,productName:p.name,qty:q,total:q*p.price,area:a,payment:payment.value,status:'Menunggu'});if(!data.customers.some(x=>x.name.toLowerCase()===c.toLowerCase()))data.customers.push({name:c,segment:'Pelanggan grosir',area:a,avg:q+' kg / transaksi',phone:'-'});e.target.reset();save();renderAll();openTab('orders');notify('Pesanan disimpan.')}
-function advance(id){let o=data.orders.find(x=>x.id===id);if(o)o.status=o.status==='Menunggu'?'Dikirim':'Selesai';save();renderAll();notify('Status pengiriman diperbarui.')}
-function paid(id){let o=data.orders.find(x=>x.id===id);if(o)o.payment='Lunas';save();renderAll();notify('Pembayaran ditandai lunas.')}
-function renderCustomers(){customerRows.innerHTML=data.customers.map(c=>`<tr><td><b>${safe(c.name)}</b></td><td>${safe(c.segment)}</td><td>${safe(c.area)}</td><td>${safe(c.avg)}</td><td>${safe(c.phone)}</td></tr>`).join('')}
-function addBreakage(e){e.preventDefault();let p=data.products.find(x=>x.id===breakProduct.value),q=+breakQty.value,r=reason.value.trim();if(!p||q<=0||!r)return;if(q>p.stock){notify('Jumlah susut melebihi stok tersedia.');return}p.stock=+(p.stock-q).toFixed(2);data.breakages.unshift({date:new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}),product:p.name,qty:q,reason:r});e.target.reset();save();renderAll();openTab('breakage');notify('Catatan susut disimpan.')}
-function renderBreakages(){breakRows.innerHTML=data.breakages.map(b=>`<tr><td>${safe(b.date)}</td><td>${safe(b.product)}</td><td><span class="status red">−${b.qty} kg</span></td><td>${safe(b.reason)}</td></tr>`).join('')}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='eggpoint-backup.json';a.click();URL.revokeObjectURL(url)}
-function renderAll(){renderStore();renderKpi();renderStock();renderOrders();renderCustomers();renderBreakages()}renderAll();
-</script></body></html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eggpoint | Grosir & Distribusi Telur Segar</title>
+  <style>
+    :root {
+      --g: #245b42;
+      --g2: #367653;
+      --bg: #f6f8f2;
+      --ink: #202820;
+      --muted: #687367;
+      --line: #e2e8dd;
+      --gold: #d5a84f;
+      --shadow: 0 10px 30px rgba(29, 48, 32, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a { cursor: pointer; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1160px;
+      margin: auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--g);
+      letter-spacing: -1px;
+    }
+    .brand b { color: var(--gold); }
+    nav {
+      display: flex;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #596358;
+    }
+    nav a:hover { color: var(--g); }
+    .switch {
+      display: flex;
+      background: #eff2eb;
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .switch button {
+      border: 0;
+      background: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      transition: .15s;
+    }
+    .switch .active { background: var(--g); color: white; }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      background: var(--g);
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: .15s;
+    }
+    .btn:hover { background: var(--g2); }
+    .btn.alt { background: white; color: var(--g); border: 1px solid var(--line); }
+    .btn.alt:hover { background: #f4f7f1; }
+    .btn.wa { background: #1f8b4c; color: white; }
+    .btn.wa:hover { background: #19733f; }
+    .btn.sm { padding: 7px 10px; font-size: 11px; border-radius: 8px; }
+    .eyebrow {
+      display: inline-block;
+      background: #e8f0e4;
+      color: var(--g);
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Storefront Hero */
+    .hero {
+      max-width: 1160px;
+      margin: auto;
+      padding: 64px 22px 50px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.06;
+      letter-spacing: -2px;
+      margin: 18px 0;
+    }
+    .hero h1 span { color: var(--g2); }
+    .hero p {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 23px;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .art {
+      height: 350px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #e8efdf, #c9dabc);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .egg {
+      height: 240px;
+      width: 190px;
+      border-radius: 50% 50% 47% 47% / 60% 60% 40% 40%;
+      background: linear-gradient(135deg, #fffdf3, #e7ddc4);
+      box-shadow: inset -15px -12px 24px rgba(169, 154, 120, 0.35), 0 25px 35px rgba(53, 85, 59, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 75px;
+      transform: rotate(8deg);
+    }
+    .float {
+      position: absolute;
+      background: white;
+      padding: 12px 15px;
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .float strong { display: block; color: var(--g); font-size: 15px; }
+    .f1 { top: 25px; left: 20px; }
+    .f2 { bottom: 25px; right: 20px; }
+
+    /* Storefront Sections */
+    .section { max-width: 1160px; margin: auto; padding: 48px 22px; }
+    .section h2 { font-size: 28px; letter-spacing: -0.8px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 5px 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .product, .benefit, .card, .kpi, .calc-box, .contact-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .product { padding: 21px; display: flex; flex-direction: column; min-height: 255px; }
+    .picon {
+      width: 48px;
+      height: 48px;
+      background: #edf3e9;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+    .product h3 { font-size: 16px; margin-bottom: 5px; }
+    .product p { font-size: 12px; color: var(--muted); flex: 1; }
+    .pill {
+      display: inline-block;
+      margin-top: 10px;
+      border-radius: 20px;
+      padding: 4px 9px;
+      background: #e9f5eb;
+      color: #267348;
+      font-size: 10px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .pill.low { background: #fff2df; color: #9b641c; }
+    .pfoot {
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .price { font-weight: 900; color: var(--g); font-size: 15px; }
+    .price small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; }
+
+    /* Calculator Section */
+    .calc-box {
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(to right, #ffffff, #f8fbf5);
+    }
+    .calc-result {
+      background: #edf3e8;
+      border: 1px solid #d7e3ce;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .calc-result small { font-size: 11px; color: var(--muted); font-weight: 700; display: block; }
+    .calc-result strong { font-size: 28px; color: var(--g); display: block; margin: 4px 0 8px; letter-spacing: -0.5px; }
+    .calc-meta { font-size: 12px; color: #3d4b3c; margin-bottom: 14px; }
+
+    /* Benefits */
+    .benefits { background: #edf2e9; border-block: 1px solid #e1e9dc; }
+    .benefitwrap {
+      max-width: 1160px;
+      margin: auto;
+      padding: 38px 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+    .benefit { padding: 18px; }
+    .benefit h3 { font-size: 13px; margin: 7px 0 4px; }
+    .benefit p { font-size: 11px; color: var(--muted); }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .contact-card { padding: 20px; }
+    .contact-card h3 { font-size: 14px; margin-bottom: 6px; color: var(--g); }
+    .contact-card p { font-size: 12px; color: var(--muted); }
+
+    footer {
+      background: #1e3025;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      font-size: 12px;
+    }
+    footer strong { font-size: 20px; color: #e1ebd8; display: block; margin-bottom: 4px; }
+
+    /* Dashboard */
+    .hidden { display: none !important; }
+    .dash { max-width: 1160px; margin: auto; padding: 32px 22px 65px; }
+    .dashhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .dashhead h1 { font-size: 26px; }
+    .dashhead p { font-size: 12px; color: var(--muted); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi { padding: 17px; }
+    .kpi label {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .kpi strong { display: block; font-size: 22px; margin: 7px 0 2px; }
+    .kpi small { font-size: 10px; color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow: auto;
+      margin-bottom: 17px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      white-space: nowrap;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: white;
+      padding: 9px 13px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .tab.active { background: var(--g); color: white; border-color: var(--g); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card { padding: 20px; margin-bottom: 16px; }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 16px; margin-bottom: 2px; }
+    .hint { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+    .tablewrap { overflow: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 11px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { background: #f7f8f4; color: var(--muted); font-size: 9px; text-transform: uppercase; }
+    td small { color: var(--muted); }
+
+    .status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 9px;
+      font-weight: 900;
+      background: #e9f5eb;
+      color: #267348;
+    }
+    .warn { background: #fff2df; color: #9b641c; }
+    .red { background: #ffeded; color: #ad4942; }
+    .blue { background: #eaf1ff; color: #355da5; }
+    .qbtn {
+      border: 1px solid var(--line);
+      background: #f7f8f4;
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .qbtn:hover { background: #e8ede3; }
+
+    .formgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .formgrid.two { grid-template-columns: repeat(2, 1fr); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 10px; font-weight: 800; color: var(--muted); }
+    .field input, .field select {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 12px;
+      width: 100%;
+      background: white;
+    }
+    .live-note {
+      background: #f1f6ed;
+      border: 1px dashed #c6d6bb;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--g);
+      margin-bottom: 12px;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 22, 0.55);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 4px; }
+    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #203b2b;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .hero, .calc-box { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+      .art { height: 270px; }
+      .grid, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefitwrap, .kpis { grid-template-columns: repeat(2, 1fr); }
+      .formgrid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .nav { padding: 11px 13px; }
+      .brand { font-size: 18px; }
+      .switch button { padding: 7px; font-size: 10px; }
+      .grid, .contact-grid, .formgrid, .formgrid.two { grid-template-columns: 1fr; }
+      .benefitwrap { grid-template-columns: 1fr 1fr; padding: 24px 16px; }
+      .dash { padding: 24px 13px; }
+      .kpi strong { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <a class="brand" href="#" onclick="switchView('store');return false">🥚 EGGPOINT<b>.</b></a>
+      <nav id="navlinks">
+        <a href="#home">Beranda</a>
+        <a href="#products">Produk</a>
+        <a href="#calculator">Hitung Pesanan</a>
+        <a href="#contact">Kontak & Kirim</a>
+      </nav>
+      <div class="switch">
+        <button id="btnStore" class="active" onclick="switchView('store')">Halaman Toko</button>
+        <button id="btnDash" onclick="requestDashboard()">🔒 Dashboard Admin</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STOREFRONT VIEW -->
+  <main id="storeView">
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">● Supplier & Grosir Telur Segar</span>
+        <h1>Pasokan telur segar untuk <span>bisnis yang terus tumbuh.</span></h1>
+        <p>Mitra pasokan telur harian untuk toko sembako, bakery, katering, dan agen grosir. Tersedia pembelian eceran kilogram, krat, hingga partai peti dengan stok real-time.</p>
+        <div class="actions">
+          <a class="btn" href="#products">Lihat Harga Hari Ini →</a>
+          <a class="btn alt" href="#calculator">Simulasi Hitung Order</a>
+        </div>
+      </div>
+      <div class="art">
+        <div class="float f1">Pasokan harian<strong>Fresh dari kandang</strong></div>
+        <div class="egg">🥚</div>
+        <div class="float f2">Satuan fleksibel<strong>Kg · Krat · Peti</strong></div>
+      </div>
+    </section>
+
+    <!-- Katalog Produk -->
+    <section class="section" id="products">
+      <span class="eyebrow">Katalog Eggpoint</span>
+      <h2 style="margin-top:10px">Produk & Harga Grosir Hari Ini</h2>
+      <p class="sub">Harga dan ketersediaan stok terhubung langsung dengan gudang Eggpoint.</p>
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Kalkulator Estimasi Pesanan -->
+    <section class="section" id="calculator" style="padding-top:10px">
+      <div class="calc-box">
+        <div>
+          <span class="eyebrow">Simulasi Cepat</span>
+          <h2 style="margin-top:8px">Kalkulator Estimasi Pesanan</h2>
+          <p class="sub" style="margin-bottom:14px">Hitung perkiraan berat dan total belanja Anda sebelum memesan via WhatsApp. (1 Krat ≈ 2 kg · 1 Peti = 15 kg)</p>
+          <div class="formgrid">
+            <div class="field">
+              <label>Pilih Jenis Telur</label>
+              <select id="calcProd" onchange="updateCalc()"></select>
+            </div>
+            <div class="field">
+              <label>Satuan</label>
+              <select id="calcUnit" onchange="updateCalc()">
+                <option value="kg">Kilogram (kg)</option>
+                <option value="krat">Krat (~2 kg / 30 butir)</option>
+                <option value="peti" selected>Peti Kayu (15 kg)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Jumlah</label>
+              <input id="calcQty" type="number" min="1" step="0.5" value="2" oninput="updateCalc()">
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <small>ESTIMASI TOTAL PEMBAYARAN</small>
+          <strong id="calcTotal">Rp 0</strong>
+          <div class="calc-meta" id="calcMeta">Setara 0 kg · Harga Rp 0/kg</div>
+          <a id="calcWaBtn" class="btn wa" style="width:100%" target="_blank" rel="noopener" href="#">Pesan Hitungan Ini via WA ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section class="benefits" id="benefits">
+      <div class="benefitwrap">
+        <div class="benefit">🥚<h3>Sortir Ketat</h3><p>Telur diperiksa & ditimbang ulang sebelum naik armada.</p></div>
+        <div class="benefit">📊<h3>Harga Transparan</h3><p>Update harga harian per kilogram mengikuti pasar.</p></div>
+        <div class="benefit">🚚<h3>Pengiriman Terjadwal</h3><p>Rute pengiriman rutin untuk area kota & industri.</p></div>
+        <div class="benefit">🤝<h3>Dukungan Mitra</h3><p>Opsi pembayaran tempo bagi pelanggan grosir terdaftar.</p></div>
+      </div>
+    </section>
+
+    <!-- Kontak & Info Pengiriman -->
+    <section class="section" id="contact">
+      <span class="eyebrow">Informasi Layanan</span>
+      <h2 style="margin-top:10px">Gudang, Jam Operasional & Pengiriman</h2>
+      <p class="sub">Hubungi admin kami untuk jadwal pengiriman rute atau pengambilan langsung di gudang.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>📍 Alamat Gudang Utama</h3>
+          <p>Jl. Raya Distribusi Pangan No. 88, Kawasan Pergudangan & Pasar Induk.<br><strong>Buka:</strong> Senin – Sabtu, 06.00 – 17.00 WIB</p>
+        </div>
+        <div class="contact-card">
+          <h3>🚚 Jadwal & Area Kirim</h3>
+          <p>Pengiriman pagi (07.30 WIB) & siang (13.00 WIB). Gratis ongkir untuk pemesanan minimal <strong>3 Peti (45 kg)</strong> dalam kota.</p>
+        </div>
+        <div class="contact-card">
+          <h3>💬 Pemesanan & Kemitraan</h3>
+          <p style="margin-bottom:12px">Admin WhatsApp siap membantu cek stok dan pendaftaran agen baru.</p>
+          <a class="btn wa sm" href="https://wa.me/6281234567890?text=Halo%20Eggpoint%2C%20saya%20ingin%20tanya%20info%20pasokan%20telur." target="_blank" rel="noopener">Chat Admin WhatsApp ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADMIN DASHBOARD VIEW -->
+  <section id="dashboard" class="dash hidden">
+    <div class="dashhead">
+      <div>
+        <span class="eyebrow">Pusat Kendali Usaha</span>
+        <h1 style="margin-top:8px">Dashboard Operasional</h1>
+        <p>Kelola stok gudang, konversi krat/peti, laba bersih, piutang, dan nota WhatsApp.</p>
+      </div>
+      <div class="actions">
+        <button class="btn alt sm" onclick="exportData()">↓ Ekspor Backup</button>
+        <label class="btn alt sm" style="margin:0">
+          ↑ Impor Backup
+          <input type="file" accept=".json" class="hidden" onchange="importData(event)">
+        </label>
+        <button class="btn alt sm" onclick="changePin()">🔑 Ganti PIN</button>
+        <button class="btn alt sm" onclick="lockDashboard()">🔒 Kunci</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpis">
+      <div class="kpi"><label>Total Stok Aktif</label><strong id="kStock">0 kg</strong><small id="kStockSub"></small></div>
+      <div class="kpi"><label>Omzet & Est. Laba</label><strong id="kProfit">Rp 0</strong><small id="kRevenue"></small></div>
+      <div class="kpi"><label>Pesanan & Stok Tipis</label><strong id="kOrders">0 aktif</strong><small id="kLowSub"></small></div>
+      <div class="kpi"><label>Piutang Tempo</label><strong id="kDebt">Rp 0</strong><small id="kDebtSub"></small></div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="stock" onclick="openTab('stock')">📦 Stok & Produk</button>
+      <button class="tab" data-tab="orders" onclick="openTab('orders')">🧾 Pesanan & Nota</button>
+      <button class="tab" data-tab="customers" onclick="openTab('customers')">👥 Pelanggan</button>
+      <button class="tab" data-tab="breakage" onclick="openTab('breakage')">⚠️ Susut / Pecah</button>
+    </div>
+
+    <!-- TAB 1: STOK & PRODUK -->
+    <div class="panel active" id="stock">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Manajemen Stok & Harga Gudang</h2>
+            <p class="hint" style="margin:0">Gunakan tombol cepat (±1 kg atau ±15 kg / 1 peti) untuk penyesuaian stok.</p>
+          </div>
+          <button class="btn sm" onclick="toggleNewProd()">＋ Tambah Jenis Telur</button>
+        </div>
+
+        <!-- Form Tambah Produk Baru -->
+        <form id="newProdForm" class="hidden" onsubmit="addProduct(event)" style="background:#f8faf6;padding:15px;border-radius:12px;border:1px solid var(--line);margin-bottom:16px">
+          <strong style="font-size:13px;color:var(--g)">Tambah Produk Telur Baru</strong>
+          <div class="formgrid">
+            <div class="field"><label>Ikon Emoji</label><input id="npIcon" value="🦆" maxlength="4" required></div>
+            <div class="field"><label>Nama Produk</label><input id="npName" placeholder="Telur Bebek Asin / Mentah" required></div>
+            <div class="field"><label>Kategori</label><input id="npCat" placeholder="Spesial / Kuliner" required></div>
+            <div class="field"><label>Harga Modal / HPP (Rp/kg)</label><input id="npCost" type="number" min="100" placeholder="32000" required></div>
+            <div class="field"><label>Harga Jual (Rp/kg)</label><input id="npPrice" type="number" min="100" placeholder="36000" required></div>
+            <div class="field"><label>Stok Awal (kg)</label><input id="npStock" type="number" min="0" step="0.5" value="50" required></div>
+            <div class="field"><label>Batas Stok Menipis (kg)</label><input id="npMin" type="number" min="1" value="30" required></div>
+            <div class="field" style="grid-column:span 2"><label>Deskripsi Singkat</label><input id="npDesc" placeholder="Kualitas pilihan untuk martabak, kue, dan rumah makan." required></div>
+          </div>
+          <div class="actions">
+            <button class="btn sm">Simpan Produk Baru</button>
+            <button type="button" class="btn alt sm" onclick="toggleNewProd()">Batal</button>
+          </div>
+        </form>
+
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Modal (HPP)</th>
+                <th>Harga Jual</th>
+                <th>Margin</th>
+                <th>Stok</th>
+                <th>Status</th>
+                <th>Penyesuaian Cepat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="stockRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PESANAN -->
+    <div class="panel" id="orders">
+      <div class="card">
+        <h2>Input Pesanan Baru</h2>
+        <p class="hint">Pilih satuan Kg, Krat (2 kg), atau Peti (15 kg). Stok gudang otomatis terpotong dalam kilogram.</p>
+        <form id="orderForm" onsubmit="addOrder(event)">
+          <div class="formgrid">
+            <div class="field"><label>Nama Pelanggan / Usaha</label><input id="customer" required placeholder="Toko Sembako Berkah"></div>
+            <div class="field"><label>No. WhatsApp (opsional)</label><input id="custPhone" placeholder="081234567890"></div>
+            <div class="field"><label>Area / Rute Kirim</label><input id="area" required placeholder="Pasar Induk"></div>
+            <div class="field"><label>Jenis Telur</label><select id="orderProduct" onchange="updateOrderPreview()"></select></div>
+            <div class="field">
+              <label>Satuan</label>
+              <select id="orderUnit" onchange="updateOrderPreview()">
+                <option value="kg">Kilogram (kg)</option>
+                <option value="krat">Krat (2 kg)</option>
+                <option value="peti" selected>Peti (15 kg)</option>
+              </select>
+            </div>
+            <div class="field"><label>Jumlah</label><input id="qty" type="number" min="0.5" step="0.5" value="2" required oninput="updateOrderPreview()"></div>
+            <div class="field">
+              <label>Status Pembayaran</label>
+              <select id="payment">
+                <option>Lunas</option>
+                <option>Tempo</option>
+              </select>
+            </div>
+          </div>
+          <div class="live-note" id="orderPreview">Estimasi: 30 kg · Total: Rp 0</div>
+          <button class="btn">Simpan Pesanan & Potong Stok</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Daftar Pesanan & Kirim Nota</h2>
+            <p class="hint" style="margin:0">Klik "Nota WA" untuk mengirim rincian tagihan langsung ke WhatsApp pelanggan.</p>
+          </div>
+          <select id="orderFilter" onchange="renderOrders()" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px">
+            <option value="ALL">Semua Status</option>
+            <option>Menunggu</option>
+            <option>Dikirim</option>
+            <option>Selesai</option>
+          </select>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelanggan / Rute</th>
+                <th>Pesanan</th>
+                <th>Total</th>
+                <th>Bayar</th>
+                <th>Kirim</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="orderRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PELANGGAN -->
+    <div class="panel" id="customers">
+      <div class="card">
+        <h2>Daftar Pelanggan Grosir</h2>
+        <p class="hint">Lengkapi nomor WhatsApp pelanggan agar tombol "Nota WA" di tab Pesanan langsung tertuju ke nomor mereka.</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Usaha</th>
+                <th>Segmen</th>
+                <th>Area</th>
+                <th>Rata-rata Order</th>
+                <th>No. WhatsApp</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: SUSUT / PECAH -->
+    <div class="panel" id="breakage">
+      <div class="card">
+        <h2>Catat Telur Pecah / Susut</h2>
+        <p class="hint">Nilai kerugian susut otomatis dihitung berdasarkan harga modal (HPP) dan mengurangi estimasi laba bersih.</p>
+        <form id="breakForm" onsubmit="addBreakage(event)">
+          <div class="formgrid">
+            <div class="field"><label>Jenis Telur</label><select id="breakProduct"></select></div>
+            <div class="field"><label>Jumlah Susut (kg)</label><input id="breakQty" type="number" min="0.5" step="0.5" value="1" required></div>
+            <div class="field"><label>Penyebab / Keterangan</label><input id="reason" required placeholder="Retak saat bongkar muat"></div>
+          </div>
+          <button class="btn">Simpan Catatan Susut</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Riwayat Susut / Pecah</h2>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Produk</th>
+                <th>Jumlah</th>
+                <th>Nilai Kerugian (HPP)</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="breakRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <strong>🥚 EGGPOINT.</strong>
+    <p>Wholesale Egg Supplier & Distribution · © 2026 Eggpoint</p>
+  </footer>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>🔒 Akses Dashboard Admin</h3>
+      <p>Masukkan PIN admin untuk mengelola stok, harga modal, dan pesanan. (Default: <b>1234</b>)</p>
+      <form onsubmit="verifyPin(event)">
+        <div class="field" style="margin-bottom:14px">
+          <label>PIN Keamanan</label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" required autofocus>
+        </div>
+        <div class="actions" style="justify-content:flex-end">
+          <button type="button" class="btn alt" onclick="closePinModal()">Batal</button>
+          <button class="btn">Masuk Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Customer Modal -->
+  <div id="custModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3>Edit Data Pelanggan</h3>
+      <p>Perbarui kontak WhatsApp dan info rute pengiriman pelanggan.</p>
+      <form onsubmit="saveCustomerEdit(event)">
+        <input type="hidden" id="ecIndex">
+        <div class="field" style="margin-bottom:10px"><label>Nama Usaha</label><input id="ecName" required></div>
+        <div class="field" style="margin-bottom:10px"><label>Segmen Usaha</label><input id="ecSeg" required></div>
+        <div class="field" style="margin-bottom:10px"><label>Area / Rute</label><input id="ecArea" required></div>
+        <div class="field" style="margin-bottom:10px"><label>Rata-rata Order</label><input id="ecAvg" required></div>
+        <div class="field" style="margin-bottom:14px"><label>No. WhatsApp (cth: 08123456789)</label><input id="ecPhone" required></div>
+        <div class="actions" style="justify-content:flex-end">
+          <button type="button" class="btn alt" onclick="closeCustModal()">Batal</button>
+          <button class="btn">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KEY = 'eggpoint_dashboard_v3';
+    const UNIT_FACTOR = { kg: 1, krat: 2, peti: 15 };
+    const UNIT_LABEL = { kg: 'kg', krat: 'krat', peti: 'peti' };
+
+    const initial = {
+      pin: '1234',
+      products: [
+        { id: 'negeri', icon: '🥚', name: 'Telur Ayam Negeri', category: 'Harian / Umum', desc: 'Untuk rumah tangga, warung makan, dan toko kelontong.', cost: 24500, price: 27500, stock: 420, minStock: 150 },
+        { id: 'kampung', icon: '🌿', name: 'Telur Ayam Kampung', category: 'Premium', desc: 'Pilihan premium untuk rumah tangga dan usaha kuliner.', cost: 40000, price: 46000, stock: 85, minStock: 100 },
+        { id: 'grosir', icon: '📦', name: 'Telur Grosir (Partai Peti)', category: 'Agen / Bakery', desc: 'Pasokan skala besar untuk pedagang, bakery, dan katering.', cost: 23800, price: 26200, stock: 650, minStock: 200 }
+      ],
+      orders: [
+        { id: 'ORD-101', customer: 'Bakery Sari Roti Nusantara', productId: 'grosir', productName: 'Telur Grosir (Partai Peti)', qty: 90, unitText: '6 peti (90 kg)', costTotal: 2142000, total: 2358000, area: 'Kawasan Industri Barat', payment: 'Tempo', status: 'Dikirim' },
+        { id: 'ORD-102', customer: 'Warung Makan Bu Tini', productId: 'negeri', productName: 'Telur Ayam Negeri', qty: 30, unitText: '2 peti (30 kg)', costTotal: 735000, total: 825000, area: 'Pasar Pagi Kota', payment: 'Lunas', status: 'Selesai' },
+        { id: 'ORD-103', customer: 'Agen Sembako Jaya', productId: 'kampung', productName: 'Telur Ayam Kampung', qty: 25, unitText: '25 kg', costTotal: 1000000, total: 1150000, area: 'Kecamatan Selatan', payment: 'Tempo', status: 'Menunggu' }
+      ],
+      customers: [
+        { name: 'Bakery Sari Roti Nusantara', segment: 'Bakery & Pastry', area: 'Kawasan Industri Barat', avg: '90 kg / minggu', phone: '081211112233' },
+        { name: 'Agen Sembako Jaya', segment: 'Reseller / Agen', area: 'Kecamatan Selatan', avg: '150 kg / minggu', phone: '081344556677' },
+        { name: 'Warung Makan Bu Tini', segment: 'Kuliner / Katering', area: 'Pasar Pagi Kota', avg: '30 kg / 3 hari', phone: '085788990011' }
+      ],
+      breakages: [
+        { date: '09 Des 2026', product: 'Telur Ayam Negeri', qty: 2.5, lossValue: 61250, reason: 'Retak saat pemindahan krat di gudang' }
+      ],
+      next: 104
+    };
+
+    const copy = x => JSON.parse(JSON.stringify(x));
+    let data = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (!saved) return copy(initial);
+        return { ...copy(initial), ...saved };
+      } catch (e) {
+        return copy(initial);
+      }
+    })();
+
+    const $ = id => document.getElementById(id);
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(data)); }
+      catch (e) { notify('Penyimpanan browser penuh / tidak tersedia.'); }
+    }
+    function money(n) { return 'Rp ' + Math.round(Number(n || 0)).toLocaleString('id-ID'); }
+    function safe(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function notify(s) {
+      const t = $('toast');
+      t.textContent = s;
+      t.classList.add('show');
+      clearTimeout(window._toast);
+      window._toast = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* PIN & View Switching */
+    function requestDashboard() {
+      if (sessionStorage.getItem('eggpoint_unlocked') === '1') {
+        switchView('dashboard');
+      } else {
+        $('pinInput').value = '';
+        $('pinModal').classList.remove('hidden');
+        setTimeout(() => $('pinInput').focus(), 50);
+      }
+    }
+    function closePinModal() { $('pinModal').classList.add('hidden'); }
+    function verifyPin(e) {
+      e.preventDefault();
+      if ($('pinInput').value === String(data.pin || '1234')) {
+        sessionStorage.setItem('eggpoint_unlocked', '1');
+        closePinModal();
+        switchView('dashboard');
+        notify('Akses admin dibuka.');
+      } else {
+        notify('PIN salah. Coba lagi.');
+        $('pinInput').value = '';
+      }
+    }
+    function lockDashboard() {
+      sessionStorage.removeItem('eggpoint_unlocked');
+      switchView('store');
+      notify('Dashboard dikunci.');
+    }
+    function changePin() {
+      const p = prompt('Masukkan PIN baru (minimal 4 angka):');
+      if (p === null) return;
+      if (p.trim().length < 4) { notify('PIN minimal 4 karakter.'); return; }
+      data.pin = p.trim();
+      save();
+      notify('PIN admin berhasil diperbarui.');
+    }
+
+    function switchView(v) {
+      const d = v === 'dashboard';
+      $('storeView').classList.toggle('hidden', d);
+      $('dashboard').classList.toggle('hidden', !d);
+      $('navlinks').classList.toggle('hidden', d);
+      $('btnStore').classList.toggle('active', !d);
+      $('btnDash').classList.toggle('active', d);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openTab(id) {
+      document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === id));
+      $(id).classList.add('active');
+    }
+
+    /* Storefront & Calculator */
+    function renderStore() {
+      $('productsGrid').innerHTML = data.products.map(p => `
+        <article class="product">
+          <div class="picon">${safe(p.icon)}</div>
+          <h3>${safe(p.name)}</h3>
+          <p>${safe(p.desc)}</p>
+          <span class="pill ${p.stock < p.minStock ? 'low' : ''}">${p.stock < p.minStock ? 'Stok terbatas' : 'Stok tersedia'} · ${p.stock} kg</span>
+          <div class="pfoot">
+            <div class="price">${money(p.price)}<small>per kilogram (≈ ${money(p.price * 15)}/peti)</small></div>
+            <a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/6281234567890?text=${encodeURIComponent('Halo Eggpoint, saya ingin pesan ' + p.name)}">Pesan ↗</a>
+          </div>
+        </article>
+      `).join('');
+
+      const curCalc = $('calcProd').value;
+      $('calcProd').innerHTML = data.products.map(p => `<option value="${p.id}">${safe(p.name)} (${money(p.price)}/kg)</option>`).join('');
+      if (curCalc && data.products.some(p => p.id === curCalc)) $('calcProd').value = curCalc;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const p = data.products.find(x => x.id === $('calcProd').value) || data.products[0];
+      if (!p) return;
+      const unit = $('calcUnit').value;
+      const qty = Math.max(0.5, Number($('calcQty').value) || 0);
+      const totalKg = +(qty * UNIT_FACTOR[unit]).toFixed(2);
+      const totalPrice = totalKg * p.price;
+
+      $('calcTotal').textContent = money(totalPrice);
+      $('calcMeta').textContent = `Setara ${totalKg} kg (${qty} ${UNIT_LABEL[unit]}) · ${money(p.price)}/kg`;
+
+      const msg = `Halo Eggpoint, saya ingin pesan:\n• Produk: ${p.name}\n• Jumlah: ${qty} ${UNIT_LABEL[unit]} (estimasi ${totalKg} kg)\n• Estimasi Total: ${money(totalPrice)}\n\nMohon info ketersediaan & jadwal kirim.`;
+      $('calcWaBtn').href = `https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`;
+    }
+
+    /* Dashboard KPIs */
+    function renderKpi() {
+      const totalStock = data.products.reduce((s, p) => s + Number(p.stock), 0);
+      const activeOrders = data.orders.filter(o => o.status !== 'Selesai');
+      const lowStock = data.products.filter(p => p.stock < p.minStock);
+      const debtOrders = data.orders.filter(o => o.payment === 'Tempo');
+
+      const grossRevenue = data.orders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalCogs = data.orders.reduce((s, o) => s + Number(o.costTotal || 0), 0);
+      const totalBreakLoss = data.breakages.reduce((s, b) => s + Number(b.lossValue || 0), 0);
+      const netProfit = grossRevenue - totalCogs - totalBreakLoss;
+
+      $('kStock').textContent = totalStock.toLocaleString('id-ID') + ' kg';
+      $('kStockSub').textContent = `≈ ${Math.floor(totalStock / 15)} peti · ${data.products.length} jenis produk`;
+
+      $('kProfit').textContent = money(netProfit);
+      $('kRevenue').textContent = `Omzet: ${money(grossRevenue)} · Susut: -${money(totalBreakLoss)}`;
+
+      $('kOrders').textContent = activeOrders.length + ' aktif';
+      $('kLowSub').textContent = lowStock.length ? 'Menipis: ' + lowStock.map(p => p.name).join(', ') : 'Semua stok gudang aman';
+
+      $('kDebt').textContent = money(debtOrders.reduce((s, o) => s + Number(o.total || 0), 0));
+      $('kDebtSub').textContent = debtOrders.length + ' nota belum lunas';
+    }
+
+    /* Stock & Products */
+    function renderStock() {
+      $('stockRows').innerHTML = data.products.map((p, i) => {
+        const cost = Number(p.cost || 0);
+        const margin = p.price - cost;
+        return `
+          <tr>
+            <td><b>${safe(p.icon)} ${safe(p.name)}</b><br><small>${safe(p.category)}</small></td>
+            <td>${money(cost)}</td>
+            <td><b>${money(p.price)}</b></td>
+            <td><span class="status">${money(margin)}/kg</span></td>
+            <td><b>${p.stock} kg</b><br><small>≈ ${(p.stock / 15).toFixed(1)} peti</small></td>
+            <td><span class="status ${p.stock < p.minStock ? 'warn' : ''}">${p.stock < p.minStock ? 'Menipis' : 'Aman'}</span></td>
+            <td>
+              <button class="qbtn" onclick="adjust(${i},-15)">−15</button>
+              <button class="qbtn" onclick="adjust(${i},-1)">−1</button>
+              <button class="qbtn" onclick="adjust(${i},1)">+1</button>
+              <button class="qbtn" onclick="adjust(${i},15)">+15</button>
+            </td>
+            <td><button class="btn alt sm" onclick="priceEdit(${i})">Edit Harga</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      const curOrd = $('orderProduct').value;
+      const opts = data.products.map(p => `<option value="${p.id}">${safe(p.name)} (${money(p.price)}/kg · sisa ${p.stock} kg)</option>`).join('');
+      $('orderProduct').innerHTML = opts;
+      $('breakProduct').innerHTML = opts;
+      if (curOrd && data.products.some(p => p.id === curOrd)) $('orderProduct').value = curOrd;
+      updateOrderPreview();
+    }
+
+    function toggleNewProd() { $('newProdForm').classList.toggle('hidden'); }
+    function addProduct(e) {
+      e.preventDefault();
+      const name = $('npName').value.trim();
+      const cost = Number($('npCost').value);
+      const price = Number($('npPrice').value);
+      const stock = Number($('npStock').value);
+      const minStock = Number($('npMin').value);
+      if (!name || price <= 0) return;
+
+      data.products.push({
+        id: 'prod_' + Date.now(),
+        icon: $('npIcon').value.trim() || '🥚',
+        name,
+        category: $('npCat').value.trim() || 'Umum',
+        desc: $('npDesc').value.trim(),
+        cost,
+        price,
+        stock,
+        minStock
+      });
+      e.target.reset();
+      toggleNewProd();
+      save();
+      renderAll();
+      notify('Produk baru ditambahkan.');
+    }
+
+    function adjust(i, n) {
+      data.products[i].stock = Math.max(0, +(data.products[i].stock + n).toFixed(2));
+      save();
+      renderAll();
+      notify('Stok diperbarui.');
+    }
+
+    function priceEdit(i) {
+      const p = data.products[i];
+      const newCost = prompt(`Harga MODAL (HPP) per kg untuk ${p.name}:`, p.cost || 0);
+      if (newCost === null) return;
+      const newPrice = prompt(`Harga JUAL per kg untuk ${p.name}:`, p.price);
+      if (newPrice === null) return;
+
+      if (!Number.isFinite(+newCost) || +newCost < 0 || !Number.isFinite(+newPrice) || +newPrice <= 0) {
+        notify('Masukkan nominal harga yang valid.');
+        return;
+      }
+      p.cost = +newCost;
+      p.price = +newPrice;
+      save();
+      renderAll();
+      notify('Harga modal & jual diperbarui.');
+    }
+
+    /* Orders & WhatsApp Invoice */
+    function updateOrderPreview() {
+      const p = data.products.find(x => x.id === $('orderProduct').value);
+      if (!p) return;
+      const unit = $('orderUnit').value;
+      const qty = Math.max(0.5, Number($('qty').value) || 0);
+      const totalKg = +(qty * UNIT_FACTOR[unit]).toFixed(2);
+      const total = totalKg * p.price;
+      $('orderPreview').textContent = `Konversi Gudang: ${qty} ${UNIT_LABEL[unit]} = ${totalKg} kg · Total Tagihan: ${money(total)}`;
+    }
+
+    function renderOrders() {
+      const f = $('orderFilter').value;
+      const arr = f === 'ALL' ? data.orders : data.orders.filter(o => o.status === f);
+      $('orderRows').innerHTML = arr.length ? arr.map(o => `
+        <tr>
+          <td><b>${safe(o.id)}</b></td>
+          <td><b>${safe(o.customer)}</b><br><small>${safe(o.area)}</small></td>
+          <td>${safe(o.productName)}<br><small>${safe(o.unitText || (o.qty + ' kg'))}</small></td>
+          <td><b>${money(o.total)}</b></td>
+          <td><span class="status ${o.payment === 'Lunas' ? '' : 'red'}">${safe(o.payment)}</span></td>
+          <td><span class="status ${o.status === 'Selesai' ? '' : o.status === 'Dikirim' ? 'blue' : 'warn'}">${safe(o.status)}</span></td>
+          <td>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button class="btn wa sm" onclick="sendInvoiceWA('${o.id}')">Nota WA</button>
+              ${o.status !== 'Selesai' ? `<button class="btn sm" onclick="advance('${o.id}')">Lanjut</button>` : ''}
+              ${o.payment === 'Tempo' ? `<button class="btn alt sm" onclick="paid('${o.id}')">Lunasi</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('') : '<tr><td colspan="7">Belum ada pesanan pada filter ini.</td></tr>';
+    }
+
+    function addOrder(e) {
+      e.preventDefault();
+      const p = data.products.find(x => x.id === $('orderProduct').value);
+      const unit = $('orderUnit').value;
+      const rawQty = Number($('qty').value);
+      const qKg = +(rawQty * UNIT_FACTOR[unit]).toFixed(2);
+      const c = $('customer').value.trim();
+      const phone = $('custPhone').value.trim();
+      const a = $('area').value.trim();
+
+      if (!p || qKg <= 0 || !c || !a) return;
+      if (qKg > p.stock) {
+        notify(`Stok tidak cukup. Dibutuhkan ${qKg} kg, tersedia ${p.stock} kg.`);
+        return;
+      }
+
+      p.stock = +(p.stock - qKg).toFixed(2);
+      const unitText = unit === 'kg' ? `${qKg} kg` : `${rawQty} ${UNIT_LABEL[unit]} (${qKg} kg)`;
+
+      data.orders.unshift({
+        id: 'ORD-' + data.next++,
+        customer: c,
+        productId: p.id,
+        productName: p.name,
+        qty: qKg,
+        unitText,
+        costTotal: qKg * Number(p.cost || 0),
+        total: qKg * p.price,
+        area: a,
+        payment: $('payment').value,
+        status: 'Menunggu'
+      });
+
+      const existingCust = data.customers.find(x => x.name.toLowerCase() === c.toLowerCase());
+      if (!existingCust) {
+        data.customers.push({
+          name: c,
+          segment: 'Pelanggan Grosir',
+          area: a,
+          avg: `${qKg} kg / transaksi`,
+          phone: phone || '-'
+        });
+      } else if (phone && (!existingCust.phone || existingCust.phone === '-')) {
+        existingCust.phone = phone;
+      }
+
+      e.target.reset();
+      $('qty').value = 2;
+      save();
+      renderAll();
+      openTab('orders');
+      notify('Pesanan disimpan & stok dipotong.');
+    }
+
+    function sendInvoiceWA(id) {
+      const o = data.orders.find(x => x.id === id);
+      if (!o) return;
+      const cust = data.customers.find(c => c.name.toLowerCase() === o.customer.toLowerCase());
+      let cleanPhone = '';
+      if (cust && cust.phone) {
+        const digits = cust.phone.replace(/\D/g, '');
+        if (digits.startsWith('0')) cleanPhone = '62' + digits.slice(1);
+        else if (digits.startsWith('62')) cleanPhone = digits;
+      }
+
+      const text = `*NOTA PESANAN - EGGPOINT GROSIR*\n` +
+        `No. Nota: *${o.id}*\n` +
+        `Pelanggan: ${o.customer}\n` +
+        `Area Kirim: ${o.area}\n` +
+        `----------------------------\n` +
+        `Produk: ${o.productName}\n` +
+        `Jumlah: ${o.unitText || (o.qty + ' kg')}\n` +
+        `Total Tagihan: *${money(o.total)}*\n` +
+        `Status Bayar: *${o.payment.toUpperCase()}*\n` +
+        `Status Kirim: ${o.status}\n` +
+        `----------------------------\n` +
+        `Terima kasih telah bermitra dengan Eggpoint!`;
+
+      const url = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function advance(id) {
+      const o = data.orders.find(x => x.id === id);
+      if (o) o.status = o.status === 'Menunggu' ? 'Dikirim' : 'Selesai';
+      save();
+      renderAll();
+      notify('Status pengiriman diperbarui.');
+    }
+    function paid(id) {
+      const o = data.orders.find(x => x.id === id);
+      if (o) o.payment = 'Lunas';
+      save();
+      renderAll();
+      notify('Pembayaran ditandai lunas.');
+    }
+
+    /* Customers */
+    function renderCustomers() {
+      $('customerRows').innerHTML = data.customers.map((c, i) => `
+        <tr>
+          <td><b>${safe(c.name)}</b></td>
+          <td>${safe(c.segment)}</td>
+          <td>${safe(c.area)}</td>
+          <td>${safe(c.avg)}</td>
+          <td>${safe(c.phone)}</td>
+          <td><button class="btn alt sm" onclick="openCustModal(${i})">Edit</button></td>
+        </tr>
+      `).join('');
+    }
+    function openCustModal(i) {
+      const c = data.customers[i];
+      $('ecIndex').value = i;
+      $('ecName').value = c.name;
+      $('ecSeg').value = c.segment;
+      $('ecArea').value = c.area;
+      $('ecAvg').value = c.avg;
+      $('ecPhone').value = c.phone;
+      $('custModal').classList.remove('hidden');
+    }
+    function closeCustModal() { $('custModal').classList.add('hidden'); }
+    function saveCustomerEdit(e) {
+      e.preventDefault();
+      const i = Number($('ecIndex').value);
+      data.customers[i] = {
+        name: $('ecName').value.trim(),
+        segment: $('ecSeg').value.trim(),
+        area: $('ecArea').value.trim(),
+        avg: $('ecAvg').value.trim(),
+        phone: $('ecPhone').value.trim() || '-'
+      };
+      closeCustModal();
+      save();
+      renderAll();
+      notify('Data pelanggan diperbarui.');
+    }
+
+    /* Breakage / Susut */
+    function addBreakage(e) {
+      e.preventDefault();
+      const p = data.products.find(x => x.id === $('breakProduct').value);
+      const q = Number($('breakQty').value);
+      const r = $('reason').value.trim();
+      if (!p || q <= 0 || !r) return;
+      if (q > p.stock) {
+        notify('Jumlah susut melebihi stok tersedia.');
+        return;
+      }
+      p.stock = +(p.stock - q).toFixed(2);
+      const lossValue = q * Number(p.cost || p.price);
+      data.breakages.unshift({
+        date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+        product: p.name,
+        qty: q,
+        lossValue,
+        reason: r
+      });
+      e.target.reset();
+      save();
+      renderAll();
+      openTab('breakage');
+      notify('Catatan susut disimpan.');
+    }
+
+    function renderBreakages() {
+      $('breakRows').innerHTML = data.breakages.map(b => `
+        <tr>
+          <td>${safe(b.date)}</td>
+          <td>${safe(b.product)}</td>
+          <td><span class="status red">−${b.qty} kg</span></td>
+          <td>${money(b.lossValue || 0)}</td>
+          <td>${safe(b.reason)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* Backup Export & Import */
+    function exportData() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `eggpoint-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      notify('File backup berhasil diunduh.');
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed.products) || !Array.isArray(parsed.orders)) {
+            throw new Error('Format file tidak sesuai');
+          }
+          data = { ...copy(initial), ...parsed };
+          save();
+          renderAll();
+          notify('Data backup berhasil dipulihkan!');
+        } catch (err) {
+          notify('Gagal membaca file backup. Pastikan file JSON valid.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function renderAll() {
+      renderStore();
+      renderKpi();
+      renderStock();
+      renderOrders();
+      renderCustomers();
+      renderBreakages();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
